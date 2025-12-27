@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tiger WebCoach — Learn Webpages by Building Your Team Site</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="./assets/tiger.svg" alt="Tiger" />
+      <div>
+        <div class="title">Tiger WebCoach</div>
+        <div class="subtitle">A guided web-learning app that builds your baseball team site</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-reset" class="btn btn-ghost" title="Reset progress">Reset</button>
+      <a class="btn" href="./teacher/teacher-guide.html" target="_blank" rel="noreferrer">Teacher Guide</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">Progress</div>
+        <div id="progress" class="progress">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <div id="progress-text" class="progress-text">0%</div>
+        </div>
+        <div class="pill-row">
+          <span id="pill-streak" class="pill">Streak: 0</span>
+          <span id="pill-complete" class="pill">Completed: 0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lessons</div>
+        <div id="lesson-list" class="lesson-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Quick Tips</div>
+        <ul class="tips">
+          <li><b>Save often:</b> your code is saved in your browser.</li>
+          <li><b>Preview:</b> click “Run / Preview”.</li>
+          <li><b>Stuck?</b> Use “Show Hint”, then “Reveal Solution”.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="work">
+      <div class="work-top">
+        <div class="work-title">
+          <h1 id="lesson-title">Loading…</h1>
+          <div id="lesson-meta" class="meta"></div>
+        </div>
+        <div class="work-buttons">
+          <button id="btn-hint" class="btn btn-ghost">Show Hint</button>
+          <button id="btn-solution" class="btn btn-ghost">Reveal Solution</button>
+          <button id="btn-run" class="btn">Run / Preview</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="pane">
+          <div class="tabs">
+            <button class="tab active" data-tab="instructions">Instructions</button>
+            <button class="tab" data-tab="checks">Learning Goals</button>
+            <button class="tab" data-tab="quiz">Quick Check</button>
+          </div>
+          <div class="tabpanes">
+            <div id="tab-instructions" class="tabpane active">
+              <div id="lesson-instructions" class="markdown"></div>
+              <div id="hint" class="hint hidden"></div>
+              <div id="solution" class="solution hidden"></div>
+            </div>
+
+            <div id="tab-checks" class="tabpane">
+              <div id="checks" class="checks"></div>
+              <div class="check-actions">
+                <button id="btn-check" class="btn">Check Goals</button>
+                <div id="check-status" class="status"></div>
+              </div>
+            </div>
+
+            <div id="tab-quiz" class="tabpane">
+              <div id="quiz" class="quiz"></div>
+              <div class="check-actions">
+                <button id="btn-quiz" class="btn">Submit Quiz</button>
+                <div id="quiz-status" class="status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="tabs">
+            <button class="tab active" data-tab="editor">Code Editor</button>
+            <button class="tab" data-tab="preview">Live Preview</button>
+          </div>
+
+          <div class="tabpanes">
+            <div id="tab-editor" class="tabpane active">
+              <div class="filebar">
+                <label class="label">File:</label>
+                <select id="file-select"></select>
+                <button id="btn-newfile" class="btn btn-ghost">New File</button>
+              </div>
+              <div id="editor" class="editor">Loading editor…</div>
+              <div id="editor-status" class="status"></div>
+            </div>
+
+            <div id="tab-preview" class="tabpane">
+              <iframe id="preview" class="preview" title="Preview"></iframe>
+              <div class="previewbar">
+                <button id="btn-open-preview" class="btn btn-ghost">Open Preview in New Tab</button>
+                <button id="btn-download" class="btn">Download Project ZIP</button>
+              </div>
+              <div id="preview-status" class="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <span>Tip: Best experience is on desktop Chrome/Edge. iOS Safari may limit the editor.</span>
+        </div>
+        <div class="footer-right">
+          <button id="btn-prev" class="btn btn-ghost">← Prev</button>
+          <button id="btn-next" class="btn">Next →</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- RequireJS + Monaco -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+  <!-- Lessons and App (NON-module so it works on file:// too) -->
+  <script src="./lessons.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
